@@ -1,0 +1,6 @@
+{
+  "name": "비눗방울 아틀리에",
+  "description": "MediaPipe Hands 핀치 제스처로 웹캠 AR 화면 위의 투명한 비눗방울을 잡아 터뜨리는 아케이드 게임",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
