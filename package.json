@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "deploy": "vite build && touch dist/.nojekyll && cd dist && git init -q -b gh-pages && git add -A && git commit -qm deploy && git push -f https://github.com/mebestmind/bubble-atelier.git gh-pages && rm -rf .git"
+    "deploy:manual": "vite build && touch dist/.nojekyll && cd dist && git init -q -b gh-pages && git add -A && git commit -qm deploy && git push -f https://github.com/mebestmind/bubble-atelier.git gh-pages && rm -rf .git"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

@@ -13,8 +13,16 @@ npm install --legacy-peer-deps
 npm run dev
 ```
 
-## 배포 (GitHub Pages, gh-pages 브랜치)
+## 배포 (자동, GitHub Actions → GitHub Pages)
+
+`main` 브랜치에 push하면 자동으로 배포됩니다. 1~2분 뒤 플레이 주소에 반영됩니다.
 
 ```bash
-npm run deploy
+git add .
+git commit -m "변경 내용"
+git push
 ```
+
+- 진행 상황: GitHub 저장소의 **Actions** 탭 (`.github/workflows/deploy.yml`)
+- 타입 검사(`npm run lint`)나 빌드가 실패하면 배포되지 않고, 기존 사이트가 그대로 유지됩니다.
+- 비상용 수동 배포: `npm run deploy:manual` (gh-pages 배포 기록을 지우고 새로 올리므로 평소에는 쓰지 않음)

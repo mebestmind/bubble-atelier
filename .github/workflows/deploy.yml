@@ -1,0 +1,44 @@
+# main 브랜치에 push하면 자동으로 빌드해서 GitHub Pages(gh-pages 브랜치)에 배포합니다.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # GitHub의 Actions 탭에서 손으로도 실행 가능
+
+permissions:
+  contents: write # gh-pages 브랜치에 결과물을 올리기 위해 필요
+
+concurrency:
+  group: deploy-gh-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 소스 받기
+        uses: actions/checkout@v4
+
+      - name: Node 준비
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 의존성 설치
+        run: npm ci --legacy-peer-deps
+
+      - name: 타입 검사
+        run: npm run lint
+
+      - name: 빌드
+        run: npm run build
+
+      - name: gh-pages 브랜치에 배포
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          commit_message: deploy
